@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Koinobori product image unavailable">
+  <rect width="600" height="600" fill="#f4f4f6"/>
+  <rect x="24" y="24" width="552" height="552" fill="none" stroke="#b967ff" stroke-width="6"/>
+  <g fill="none" stroke="#ff71ce" stroke-width="14" stroke-linecap="round">
+    <path d="M120 330c90-110 250-140 360-70-60 20-90 55-105 105-95 55-190 35-255-35z" fill="#b967ff" stroke="none" opacity="0.85"/>
+    <path d="M480 260l70-70M480 260l85 15M375 365l-15 85"/>
+  </g>
+  <circle cx="205" cy="300" r="22" fill="#fff"/>
+  <circle cx="205" cy="300" r="11" fill="#222"/>
+  <text x="300" y="500" text-anchor="middle" font-family="Arial, sans-serif" font-size="42" font-weight="bold" letter-spacing="6" fill="#b967ff">KOINOBORI</text>
+  <text x="300" y="542" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#888">image unavailable</text>
+</svg>

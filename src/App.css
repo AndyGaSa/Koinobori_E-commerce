@@ -1,56 +1,38 @@
-.flier {
-	pointer-events: none;
+.stock-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 32px 16px;
+  font-family: Roboto, Arial, sans-serif;
+  font-size: 18px;
+  text-align: center;
 }
-
-.flier > * {
-/* Adjust animation duration to change the element’s speed */
-        animation: fly 50s linear infinite;
-        pointer-events: none !important;
-	top: 0;
-	left: 0;
-	transform: translateX(-120%) translateY(-120%) rotateZ(0);
-	position: fixed;
-	animation-delay: 1s;
-	z-index: 999999;
+.stock-status button,
+.stock-status a {
+  background: #b967ff;
+  color: #fffb96;
+  border: none;
+  padding: 12px 28px;
+  font-family: "Bebas Neue", Arial, sans-serif;
+  font-size: 22px;
+  letter-spacing: 1px;
 }
-
- /* Keyframe values control where the element will begin
-    and end its trajectory across the screen. Each rule
-    represents a path the element follows across the screen. */
-
-
-@keyframes fly {
-
-	98.001%, 0% {
-                display: block;
-		transform: translateX(-200%) translateY(100vh) rotateZ(0deg)
-	}
-
-	15% {
-		transform: translateX(100vw) translateY(-100%) rotateZ(180deg)
-	}
-
-	15.001%, 18% {
-		transform: translateX(100vw) translateY(-30%) rotateZ(0deg)
-	}
-
-	40% {
-		transform: translateX(-200%) translateY(3vh) rotateZ(-180deg)
-	}
-
-	40.001%, 43% {
-		transform: translateX(-200%) translateY(-100%) rotateZ(-180deg)
-	}
-
-	65% {
-		transform: translateX(100vw) translateY(50vh) rotateZ(0deg)
-	}
-
-	65.001%, 68% {
-		transform: translateX(20vw) translateY(-200%) rotateZ(180deg)
-	}
-
-	95% {
-		transform: translateX(10vw) translateY(100vh) rotateZ(0deg)
-	}
+.stock-status__skeletons {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.stock-status__skeletons span {
+  width: min(338px, 82vw);
+  aspect-ratio: 1;
+  background: linear-gradient(100deg, #e8e8ee 40%, #f7f7fa 50%, #e8e8ee 60%);
+  background-size: 200% 100%;
+  animation: koinobori-shimmer 1.2s infinite;
+  border: 1px solid #ddd;
+}
+@keyframes koinobori-shimmer {
+  from { background-position: 120% 0; }
+  to { background-position: -80% 0; }
 }

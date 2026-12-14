@@ -1,135 +1,132 @@
 @import '../../variables';
 @import '../../reset';
 
-ul{
-margin:0;
-padding: 0;
-text-indent: 0;
-list-style: none;
-ul li {
-margin:0;
-padding: 0;
-text-indent: 0;
-list-style: none;
-}
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.main{
-    background-color: $lightgray;
+.main {
+  background-color: $lightgray;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 auto;
+  padding-bottom: 10vh;
+  width: 100%;
+  .main__container {
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin: 0 auto;
-    padding-bottom: 10vh;
-    .main__container{
+    width: 100%;
+    max-width: 1440px;
+    padding: 0 16px;
+    .main__title {
+      @include title;
+      text-align: center;
+    }
+    .main__product {
+      display: flex;
+      gap: 32px;
+      justify-content: center;
+      width: 100%;
+      .product__images {
+        margin: 0;
         display: flex;
         flex-direction: column;
         align-items: center;
-        max-width: 1440px;
-        .main__title{
-            @include title;
+        .product__bigimage {
+          width: min(615px, 92vw);
+          aspect-ratio: 1;
+          height: auto;
+          object-fit: cover;
+          border: 1px solid black;
+          background-color: white;
         }
-        .main__product{
-            display: flex;
-            .product__images{
-                display: flex;
-                flex-direction: column;
-                .product__bigimage{
-                    width: 615px;
-                    height: 600px;
-                    border: 1px solid black;
-                    background-color: white;
-                }
-                .product__smallimages-container{
-                    display: flex;
-                    .product__smallimage{
-                        width: 143px;
-                        height: 140px;
-                        margin: 5px;
-                        border: 1px solid black;
-                        background-color: white;
-                    }
-                }
-            }
-            .product__info{
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                justify-content: space-around;
-                .info__price{
-                    width: 350px;
-                    height: 250px;
-                    background: url('https://i.ibb.co/Tbt59m0/pricetag.png');
-                    background-size: contain;
-                    background-repeat: no-repeat;
-                    .price{
-                        display: block;
-                        transform: rotate(10deg);
-                        text-align: center;
-                        font-size: 144px;
-                        font-family: Bebas Neue, Roboto, Arial, Tahoma, sans-serif;
-                        margin-top: 6vh;
-                        margin-right: 3vh;
-                    }
-                }
-                .info__description{
-                    font-family: Roboto, Bebas Neue, Arial, Tahoma, sans-serif;
-                    font-size: 18px;
-                }
-                .info__addtocart{
-                    @include button;
-                    font-size: 36px;
-                    width: 18vw;
-                }
-            }
+        .product__smallimages-container {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: center;
+          gap: 8px;
+          margin-top: 10px;
+          max-width: 92vw;
+          .product__thumb {
+            background: none;
+            border: none;
+            padding: 0;
+          }
+          .product__smallimage {
+            width: 76px;
+            height: 76px;
+            object-fit: cover;
+            border: 1px solid black;
+            background-color: white;
+            display: block;
+          }
         }
+      }
+      .product__info {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        max-width: 420px;
+        .info__price {
+          width: 300px;
+          max-width: 84vw;
+          height: 210px;
+          background-size: contain;
+          background-position: center;
+          background-repeat: no-repeat;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          .price {
+            transform: rotate(10deg);
+            font-size: 88px;
+            line-height: 1;
+            font-family: Bebas Neue, Roboto, Arial, Tahoma, sans-serif;
+          }
+        }
+        .info__description {
+          font-family: Roboto, Bebas Neue, Arial, Tahoma, sans-serif;
+          font-size: 18px;
+          text-align: center;
+          padding: 3px 0;
+        }
+        .info__addtocart {
+          @include button;
+          font-size: 32px;
+          width: min(340px, 88vw);
+        }
+        .info__added {
+          font-family: Roboto, Arial, sans-serif;
+          font-size: 17px;
+          margin: 0;
+          a { color: $purple; font-weight: 700; text-decoration: underline; }
+        }
+      }
     }
+  }
 }
 
-@media (max-width: 1065px){
-    .main{
-        .main__container{
-            .main__title{
-                font-size: 18px;
-            }
-        .main__product{
-            flex-direction: column;
-            .product__images{
-                .product__bigimage{
-                    width: 338px;
-                    height: 338px;
-                }
-                .product__smallimages-container{
-                    width: 338px;
-                    justify-content: center;
-                    .product__smallimage{
-                        width: 75px;
-                        height: auto;
-                    }
-                }
-            }
-            .product__info{
-                height: 60vh;
-                .info__price{
-                    width: 260px;
-                    height: auto;
-                    .price{
-                        font-size: 95px;
-                        margin-top: 5vh;
-                        margin-right: 7vh;
-                    }
+@media (max-width: 1065px) {
+  .main .main__container {
+    .main__title { font-size: 26px; }
+    .main__product {
+      flex-direction: column;
+      align-items: center;
+      .product__info {
+        .info__price {
+          width: 240px;
+          height: 170px;
+          .price { font-size: 64px; }
         }
-        .info__description{
-            font-size: 10px;
-        }
-        .info__addtocart{
-            @include button;
-            font-size: 25px;
-            width: 36vw;
-            margin-top: 20px;
-        }
+        .info__description { font-size: 16px; }
+        .info__addtocart { font-size: 26px; }
+      }
     }
-        }
-    }
-    }
+  }
 }

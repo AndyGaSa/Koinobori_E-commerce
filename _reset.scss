@@ -1,12 +1,24 @@
-a{
-    text-decoration: none;
-}
-
-body{
-    margin: 0;
-    padding: 0;
+a {
+  text-decoration: none;
 }
 
 * {
-    cursor: url(https://ani.cursors-4u.net/symbols/sym-9/sym825.ani), url(https://ani.cursors-4u.net/symbols/sym-9/sym825.png), auto;
-    }
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+img {
+  max-width: 100%;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}

@@ -1,63 +1,107 @@
-/* eslint-disable jsx-a11y/aria-role */
-import React, { useState, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
+import React, { useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
 import { useSelector } from 'react-redux';
+import ProductImage from './ProductImage';
+import StockStatus from './StockStatus';
+import { addToCart } from '../utils/cart';
 import './Details.scss';
 
 export default function Details() {
   const stockList = useSelector((store) => store.stock);
+  const { stockId, category } = useParams();
+  const [added, setAdded] = useState(false);
+  const [selectedImage, setSelectedImage] = useState(null);
 
-  const { stockId } = useParams();
-  const { category } = useParams();
-  const [stock, setStock] = useState();
+  const stock = stockList.clothes?.[category]
+    ?.find((item) => item.id === +stockId);
 
-  useEffect(() => {
-    setStock(stockList.clothes
-      && stockList.clothes[category].find((stockNow) => stockNow.id === +stockId));
-  }, [stockId, stockList]);
-
-  function addToCart() {
-    const LocalStorage = JSON.parse(localStorage.getItem('cart'));
-    const findIndex = LocalStorage.findIndex((item) => item.id === +stockId);
-    if (LocalStorage.some((item) => item.name === stock?.name)) {
-      LocalStorage[findIndex].quantity += 1;
-    } else {
-      stock.quantity = 1;
-      stock.category = category;
-      LocalStorage.push(stock);
-    }
-    localStorage.setItem('cart', JSON.stringify(LocalStorage));
+  if (!stockList.clothes) {
+    return (
+      <main className="main">
+        <section className="main__container"><StockStatus /></section>
+      </main>
+    );
   }
+
+  if (!stock) {
+    return (
+      <main className="main">
+        <section className="main__container">
+          <h2 className="main__title">Product not found</h2>
+          <div className="stock-status" role="alert">
+            <p>This product does not exist.</p>
+            <Link to="/">Back to home</Link>
+          </div>
+        </section>
+      </main>
+    );
+  }
+
+  const detailImages = Array.isArray(stock.imageDetails) ? stock.imageDetails : [];
+  const description = Array.isArray(stock.description) ? stock.description : [];
+
+  function handleAddToCart() {
+    addToCart(stock, category);
+    setAdded(true);
+  }
+
   return (
     <main className="main">
-
       <section className="main__container">
-        <h2 className="main__title">{stock?.name}</h2>
+        <h2 className="main__title">{stock.name}</h2>
         <div className="main__product">
           <figure className="product__images">
-            <img className="product__bigimage" src={stock?.imageFront} alt="" />
+            <ProductImage
+              className="product__bigimage"
+              src={selectedImage || stock.imageFront}
+              alt={stock.name}
+            />
             <ul className="product__smallimages-container">
-              {stock
-      && stock.imageDetails.map((item) => (
-        <li key={item} data-testid="li-test"><img className="product__smallimage" src={item} alt="" /></li>
-      ))}
+              {detailImages.map((image) => (
+                <li key={image} data-testid="li-test">
+                  <button
+                    type="button"
+                    className="product__thumb"
+                    onClick={() => setSelectedImage(image)}
+                    aria-label={`Show image of ${stock.name}`}
+                  >
+                    <ProductImage
+                      className="product__smallimage"
+                      src={image.replace('_1500x', '_600x')}
+                      loading="lazy"
+                      decoding="async"
+                      alt=""
+                    />
+                  </button>
+                </li>
+              ))}
             </ul>
           </figure>
 
           <div className="product__info">
-            <div className="info__price"><span className="price">{stock?.price}</span></div>
+            <div className="info__price" style={{ backgroundImage: "url('/img/priceTag.png')" }}><span className="price">{stock.price}</span></div>
             <ul>
-              {stock
-      && stock.description.map((item) => (
-        <li className="info__description" key={item}>{`${item}`}</li>
-      ))}
-
+              {description.map((line) => (
+                <li className="info__description" key={line}>{line}</li>
+              ))}
             </ul>
             <small>Tax included. Shipping calculated at checkout.</small>
-            <button className="info__addtocart" type="button" role="btnAddToCart" onClick={addToCart}>ADD TO CART</button>
+            <button
+              className="info__addtocart"
+              type="button"
+              onClick={handleAddToCart}
+            >
+              {added ? 'ADDED ✓ — ADD ANOTHER' : 'ADD TO CART'}
+            </button>
+            {added && (
+              <p className="info__added" role="status">
+                Added to your cart.
+                {' '}
+                <Link to="/cart">View cart</Link>
+              </p>
+            )}
           </div>
         </div>
-
       </section>
     </main>
   );

@@ -1,51 +1,58 @@
 @import '../../variables';
 @import '../../reset';
 
-.main{
-    background-color: $lightgray;
+.main {
+  background-color: $lightgray;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 auto;
+  padding-bottom: 10vh;
+  width: 100%;
+  .main__container {
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin: 0 auto;
-    padding-bottom: 10vh;
-    .main__container{
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        max-width: 1440px;
-        .main__container-product{
-            display: flex;
-        }
-        .main__title{
-            @include title;
-        }
-        .main__products{
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            .product__container{
-                display: flex;
-                flex-direction: column;
-                .product__image{
-                    width: 338px;
-                    height: 338px;
-                    border: 1px solid black;
-                    background-color: white;
-                    &:hover{
-                    animation:product__image .9s both;
-                    }
-                }
-                .product__caption{
-                    display: flex;
-                    justify-content: space-between;
-                    font-family: Roboto, Bebas Neue, Arial, Tahoma, sans-serif;
-                    font-size: 18px;
-                    color: black;
-                    margin-top: 10px;
-                }
-            }
-        }
+    width: 100%;
+    max-width: 1440px;
+    padding: 0 16px;
+    .main__title {
+      @include title;
+      text-align: center;
     }
+    .main__products {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      width: 100%;
+      .product__container {
+        margin: 0;
+        width: min(338px, 88vw);
+        .product__link { display: block; }
+        .product__image {
+          width: 100%;
+          aspect-ratio: 1;
+          height: auto;
+          object-fit: cover;
+          border: 1px solid black;
+          background-color: white;
+          display: block;
+          &:hover { animation: product__image .9s both; }
+        }
+        .product__caption {
+          display: flex;
+          justify-content: space-between;
+          gap: 12px;
+          font-family: Roboto, Bebas Neue, Arial, Tahoma, sans-serif;
+          font-size: 18px;
+          color: black;
+          margin-top: 10px;
+          .caption__price { color: $purple; font-weight: 700; white-space: nowrap; }
+        }
+      }
+    }
+  }
 }
 
 @keyframes product__image{0%{transform:scale3d(1,1,1)}30%{transform:scale3d(1.25,.75,1)}40%{transform:scale3d(.75,1.25,1)}50%{transform:scale3d(1.15,.85,1)}65%{transform:scale3d(.95,1.05,1)}75%{transform:scale3d(1.05,.95,1)}100%{transform:scale3d(1,1,1)}}

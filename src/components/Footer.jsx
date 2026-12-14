@@ -1,16 +1,18 @@
 import React from 'react';
-import { useSelector } from 'react-redux';
 import './Footer.scss';
 
 export default function Footer() {
-  const stockList = useSelector((store) => store.stock);
   return (
     <footer className="footer">
       <section className="footer__upper">
         <div className="footer__upper-container">
           <span className="upper-container__text">PRIVACY POLICY</span>
           <span className="upper-container__text">REFUND POLICY</span>
-          <img className="footer__upper-cards" src={stockList?.resources?.cardsImg} alt="" />
+          <span className="footer__cards" aria-label="Accepted cards (demo)">
+            <span>VISA</span>
+            <span>Mastercard</span>
+            <span>PayPal</span>
+          </span>
         </div>
         <div className="footer__upper-container">
           <span className="upper-container__text">CONTACT</span>

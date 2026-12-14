@@ -1,4 +1,20 @@
-.login-image{
-    width: 76px;
-    height: 97px;
+@import '../../variables';
+
+.login-button {
+  background: none;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  color: $purple;
+  font-family: Bebas Neue, Roboto, Arial, sans-serif;
+  font-size: 15px;
+  letter-spacing: 1px;
+  .login-image {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+  }
 }

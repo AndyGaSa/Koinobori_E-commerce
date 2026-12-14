@@ -1,63 +1,44 @@
 import React from 'react';
-
 import { screen, render, fireEvent } from '../utils/test.utils';
 import Cart from './Cart';
 
-const fakeLocalStorage = (function () {
-  let store = [{ name: 'Hola' }];
-
-  return {
-    getItem(key) {
-      return store[key] || null;
-    },
-    setItem(key, value) {
-      store[key] = value.toString();
-    },
-    removeItem(key) {
-      delete store[key];
-    },
-    clear() {
-      store = {};
-    }
-  };
-}());
+const item = {
+  id: 1,
+  name: 'Panda Cha Shorts',
+  price: '65€',
+  category: 'shorts',
+  quantity: 1,
+  imageFront: 'https://example.com/panda_1500x.jpg'
+};
 
 describe('Given a Cart component', () => {
-  const LocalStorage = [{ name: 'Hola' }];
-  fakeLocalStorage.setItem('cart', JSON.stringify(LocalStorage));
-  beforeEach(() => {
-    render(
-      <Cart />
-    );
+  beforeEach(() => localStorage.clear());
+
+  test('renders items from localStorage without an infinite render loop', () => {
+    localStorage.setItem('cart', JSON.stringify([item]));
+    render(<Cart />);
+    expect(screen.getByTestId('cart-li')).toBeInTheDocument();
+    expect(screen.getByText(/Total:/i)).toBeInTheDocument();
   });
 
-  describe('When the localStorage is not empty', () => {
-    test('A li element must be created', () => {
-      expect(screen.getByTestId('cart-li')).toBeInTheDocument();
-    });
-
-    test('A delete button must be created', () => {
-      expect(screen.getByTestId('cart-button')).toBeInTheDocument();
-    });
-
-    describe('And delete button is clicked', () => {
-      describe('And the element quantity is equal to one', () => {
-        test('Then the associated element should disappear of the document', () => {
-          const deleteButton = screen.getByTestId('cart-button');
-          fireEvent.click(deleteButton);
-          expect(screen.queryByTestId('cart-li')).not.toBeInTheDocument();
-        });
-      });
-    });
+  test('delete button removes the item and shows the empty cart', () => {
+    localStorage.setItem('cart', JSON.stringify([item]));
+    render(<Cart />);
+    fireEvent.click(screen.getByTestId('cart-button'));
+    expect(screen.queryByTestId('cart-li')).not.toBeInTheDocument();
+    expect(screen.getByText(/Your cart is empty/i)).toBeInTheDocument();
   });
 
-  describe('When the localStorage is null or empty', () => {
-    test('Shopping cart will display COOL', () => {
-      fakeLocalStorage.clear();
-      render(
-        <Cart />
-      );
-      expect(screen.getByText(/COOL/i)).toBeInTheDocument();
-    });
+  test('empty / missing cart shows the empty state', () => {
+    render(<Cart />);
+    expect(screen.getByText(/Your cart is empty/i)).toBeInTheDocument();
+  });
+
+  test('demo checkout confirms the order and clears the cart', () => {
+    localStorage.setItem('cart', JSON.stringify([item]));
+    render(<Cart />);
+    fireEvent.click(screen.getByRole('button', { name: /CHECKOUT \(DEMO\)/i }));
+    expect(screen.getByText(/ORDER CONFIRMED \(DEMO\)/i)).toBeInTheDocument();
+    expect(JSON.parse(localStorage.getItem('cart'))).toEqual([]);
   });
 });

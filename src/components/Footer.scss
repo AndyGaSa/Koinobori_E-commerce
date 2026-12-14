@@ -19,10 +19,18 @@
             font-family: Bebas Neue, Roboto, Arial, Tahoma, sans-serif;
             font-size: 24px;
             color: white;
-            .footer__upper-cards{
-                width: 260px;
-                height: 40px;
+            .footer__cards{
+                display: flex;
+                gap: 8px;
+                flex-wrap: wrap;
                 padding: 5px;
+                span{
+                    background: white;
+                    color: $purple;
+                    border-radius: 4px;
+                    padding: 4px 10px;
+                    font-size: 16px;
+                }
             }
             .upper-container__text{
                 padding: 5px;
@@ -35,10 +43,10 @@
         }
     }
     .map{
-        margin-top:50px;
+        margin-top:20px;
         border:0;
-        width:"400";
-        height:"300";
+        width: min(340px, 88vw);
+        height: 190px;
     }
     .footer__lower{
         text-align: center;

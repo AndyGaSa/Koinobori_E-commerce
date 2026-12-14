@@ -1,15 +1,20 @@
-/* eslint-disable jsx-a11y/no-noninteractive-element-interactions */
-/* eslint-disable jsx-a11y/click-events-have-key-events */
 import React from 'react';
-import { useAuth0 } from '@auth0/auth0-react';
+import { useDemoAuth } from '../auth/DemoAuth';
 import './LoginProfile.scss';
 
 function LogoutImage() {
-  const { logout } = useAuth0();
-
+  const { logout } = useDemoAuth();
   return (
-
-    <img className="login-image" data-testid="logoutImagen" onClick={() => logout()} src="https://i.ibb.co/KN3zKZY/logout.png" alt="logout" />
+    <button
+      type="button"
+      className="login-button"
+      data-testid="logoutImagen"
+      onClick={logout}
+      aria-label="Log out"
+    >
+      <img className="login-image" src="/img/loginIcon.png" alt="" />
+      <span>LOGOUT</span>
+    </button>
   );
 }
 

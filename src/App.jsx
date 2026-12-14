@@ -11,11 +11,10 @@ function App() {
   const dispatch = useDispatch();
   useEffect(() => {
     dispatch(loadStocks());
-  }, []);
+  }, [dispatch]);
 
   return (
     <Router>
-      <div className="flier"><img src="https://www.pngarts.com/files/3/Rock-PNG-Transparent-Image.png" alt="rock" width="200" /></div>
       <Header />
       <Main />
       <Footer />

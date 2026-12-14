@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" role="img" aria-label="Sad face">
+  <circle cx="150" cy="150" r="130" fill="#fffb96" stroke="#ff71ce" stroke-width="10"/>
+  <circle cx="105" cy="125" r="13" fill="#333"/>
+  <circle cx="195" cy="125" r="13" fill="#333"/>
+  <path d="M95 225c30-38 80-38 110 0" fill="none" stroke="#333" stroke-width="11" stroke-linecap="round"/>
+  <path d="M70 70c35-35 125-35 160 0" fill="none" stroke="#b967ff" stroke-width="16" stroke-linecap="round"/>
+</svg>

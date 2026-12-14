@@ -1,122 +1,140 @@
 @import '../../variables';
 @import '../../reset';
 
-ul{
-    margin:0;
-    padding: 0;
-    text-indent: 0;
-    list-style: none;
-    ul li {
-    margin:0;
-    padding: 0;
-    text-indent: 0;
-    list-style: none;
-    }
-    }
-input[type=number] {
-        -moz-appearance: textfield;
-    }
+input[type=number] { -moz-appearance: textfield; appearance: textfield; }
 input::-webkit-outer-spin-button,
 input::-webkit-inner-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
-    }    
-.main{
-    background-color: $lightgray;
-    .items__container{
-        display: flex;
-        flex-direction: column;
-        .item__container{
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            width: 76vw;
-            height: 23vh;
-            background-color: white;
-            box-shadow: 4px 4px 5px gray;
-            border-radius: 5px;
-            margin-top: 50px;
-            padding-right: 5px;
-            padding-left: 20px;
-        }
-        .item__image{
-            width: 143px;
-            height: 140px;
-            margin: 5px;
-            border: 1px solid black;
-        }
-        .nameprice__container{
-            display:flex;
-            flex-direction: column;
-            font-family: Bebas Neue, Roboto, Arial, Tahoma, sans-serif;
-            font-size: 34px;
-            .item__name{
-                color: black;
-            }
-            .item__price{
-                color: $purple;
-            }
-        }
-        .quantityinput__container{
-            display: flex;
-            flex-direction: column;
-            .item__quantity{
-                font-family: Roboto, Bebas Neue, Arial, Tahoma, sans-serif;
-                font-weight: 700;
-                font-size: 15px;
-            }
-            .item__input{
-                background-color: $lightgray;
-                font-family: Bebas Neue, Roboto, Arial, Tahoma, sans-serif;
-                font-size: 25px;
-                padding-left: 5px;
-                text-align: center;
-            }
-        }
-        .delete__button{
-            display: flex;
-            flex-direction: column;
-            align-self: flex-start;
-            .item__delete{
-                @include button;
-                padding: 0px;
-                flex-grow: 1;
-                width: 3vw;
-                height: 5vh;
-                margin-top: 8px;
-                border-radius: 5px;
-            }
-            .item__empty{
-                flex-grow: 2;
-            }
-        }
-    }
+  -webkit-appearance: none;
+  margin: 0;
 }
 
-@media (max-width: 660px){
-    .main{
-        .items__container{
-            .item__container{
-                flex-direction: column;
-                width: 57vw;
-                height: 56vh;
-                padding-top: 20px;
-                .nameprice__container{
-                    align-items: center;
-                    .item__name{
-                        font-size: 25px;
-                    }
-                }
-                .delete__button{
-                    align-self: center;
-                    margin-bottom: 20px;
-                    .item__delete{
-                        width: 9vw;
-                        height: 5vh;
-                        font-size: 25px;
-                    }
-                }
-            }
-        }
+.main {
+  background-color: $lightgray;
+  .cart__title {
+    @include title;
+    text-align: center;
+  }
+  .items__container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding: 0 12px;
+    .item__container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      width: min(920px, 96vw);
+      background-color: white;
+      box-shadow: 4px 4px 5px gray;
+      border-radius: 5px;
+      margin-top: 24px;
+      padding: 14px 18px;
     }
+    .item__image {
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+      border: 1px solid black;
+      display: block;
+    }
+    .nameprice__container {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      min-width: 0;
+      font-family: Bebas Neue, Roboto, Arial, Tahoma, sans-serif;
+      font-size: 30px;
+      .item__name { color: black; overflow-wrap: anywhere; }
+      .item__price { color: $purple; }
+    }
+    .quantityinput__container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      .item__quantity {
+        font-family: Roboto, Arial, sans-serif;
+        font-weight: 700;
+        font-size: 15px;
+      }
+      .quantity__controls {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        button {
+          width: 36px;
+          height: 40px;
+          font-size: 22px;
+          border: 2px solid $purple;
+          background: white;
+          color: $purple;
+        }
+      }
+      .item__input {
+        width: 52px;
+        height: 40px;
+        background-color: $lightgray;
+        border: 1px solid #ccc;
+        font-family: Bebas Neue, Roboto, Arial, sans-serif;
+        font-size: 24px;
+        text-align: center;
+      }
+    }
+    .item__delete {
+      @include button;
+      padding: 0;
+      width: 44px;
+      height: 44px;
+      font-size: 24px;
+      border-radius: 5px;
+    }
+  }
+
+  .cart__summary {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 36px;
+    padding: 0 16px;
+    font-family: Roboto, Arial, sans-serif;
+    text-align: center;
+    .cart__total { font-size: 28px; margin: 0; }
+    .cart__shipping { margin: 0; font-size: 16px; }
+    .cart__checkout {
+      @include button;
+      font-size: 30px;
+      width: min(380px, 90vw);
+    }
+  }
+
+  .checkout-done {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding: 40px 18px;
+    text-align: center;
+    font-family: Roboto, Arial, sans-serif;
+    font-size: 18px;
+    max-width: 640px;
+    h1 { @include title; }
+    p { margin: 0; }
+  }
+}
+
+@media (max-width: 660px) {
+  .main .items__container .item__container {
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+    .item__image { width: 104px; height: 104px; }
+    .nameprice__container {
+      align-items: center;
+      flex-basis: 55%;
+      .item__name { font-size: 24px; }
+    }
+  }
 }

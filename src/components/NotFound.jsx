@@ -8,7 +8,7 @@ export default function NotFound() {
       <section className="emptyCartSection">
         <h1>404 - Page not found</h1>
         <figure className="emptyCart">
-          <img className="sadFace" src="https://s3-app.secretbakery.io/clawgame/www-ssstufff-com.myshopify.com/80/caras_filtro-04.png" alt="sadFace" />
+          <img className="sadFace" src="/img/sad-face.svg" alt="sadFace" />
         </figure>
         <Link to="/"><button className="backButton" type="button">Back to home</button></Link>
       </section>

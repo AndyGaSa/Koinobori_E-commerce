@@ -1,22 +1,9 @@
 import React from 'react';
-import { useAuth0 } from '@auth0/auth0-react';
+import { useDemoAuth } from '../auth/DemoAuth';
 import './LoginProfile.scss';
 
 export default function LoginProfile() {
-  const {
-    user,
-    isAuthenticated,
-    isLoading
-  } = useAuth0();
-
-  if (isLoading) {
-    return <div>Loading ...</div>;
-  }
-
-  return isAuthenticated && (
-    <h2 className="userName">
-      {' '}
-      {user.name}
-    </h2>
-  );
+  const { user, isAuthenticated } = useDemoAuth();
+  if (!isAuthenticated) return null;
+  return <span className="userName">{user.name}</span>;
 }

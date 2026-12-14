@@ -1,167 +1,204 @@
 @import '../../variables';
 @import '../../reset';
 
-.header{
-    width:100%;
-    display: flex;
-    flex-direction: column;
-    flex-wrap: nowrap;
-    align-content: center;
-    align-items: stretch;
-    border-bottom: 1px solid black;
-    .header__upper-container{
-      width: 100%;
-      height: 61px;
-      background-color:  $purple ; 
-      .scroll-container{
+.header {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid black;
+  background: white;
+
+  .header__upper-container {
+    width: 100%;
+    height: 40px;
+    background-color: $purple;
+    overflow: hidden;
+    .scroll-container {
       overflow: hidden;
-      .upper-container__discount-text{
-        max-height: 61px;
-        line-height: 7vh;
-        color: $yellow ;
+      height: 100%;
+      .upper-container__discount-text {
+        width: max-content;
+        white-space: nowrap;
+        line-height: 40px;
+        color: $yellow;
         font-family: Bebas Neue, Arial, Tahoma, sans-serif;
-        font-size: 36px;
-        -moz-transform: translateX(100%);
-        -webkit-transform: translateX(100%);
-        transform: translateX(100%);
-        -moz-animation: my-animation 30s linear infinite;
-        -webkit-animation: my-animation 30s linear infinite;
+        font-size: 26px;
         animation: my-animation 30s linear infinite;
       }
-      }
-      }
     }
-  .header__lower__nav-icons{ 
+  }
+
+  .header__lower__nav-icons {
     display: flex;
     align-items: center;
-    justify-content: space-evenly;
-    .header__login{
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 20px;
+    max-width: 1440px;
+    width: 100%;
+    margin: 0 auto;
+
+    .header__logo {
+      width: 128px;
+      height: auto;
+      display: block;
+    }
+    .header__menu {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        color: $purple;
+        font-family: Bebas Neue, Roboto, Arial, sans-serif;
+        font-size: 14px;
+        letter-spacing: 1px;
+      }
+      .header__icons {
+        width: 104px;
+        height: 58px;
+        object-fit: contain;
+        &:hover { animation: icons 0.8s infinite; }
+      }
+    }
+    .header__actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .header__login {
       display: flex;
       flex-direction: column;
       align-items: center;
     }
-    .header__cart{
-      width: 85px;
-      height: 75px;
-      margin-right: 30px;
-      margin-left: 20px;
+    .header__cart-link {
+      position: relative;
+      display: block;
+    }
+    .header__cart {
+      width: 58px;
+      height: 52px;
+      object-fit: contain;
+      display: block;
+    }
+    .header__cart-badge {
+      position: absolute;
+      top: -6px;
+      right: -8px;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 5px;
+      border-radius: 12px;
+      background: $pink;
+      color: white;
+      font-family: Roboto, Arial, sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
   }
-    .header__logo{
-      flex-grow: 1;
-      width: 201px;
-      margin-left: 30px;
+}
+
+.login-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.login-modal {
+  background: white;
+  width: min(380px, 94vw);
+  padding: 24px;
+  border: 3px solid $purple;
+  box-shadow: 8px 8px 0 $pink;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-family: Roboto, Arial, sans-serif;
+  h2 {
+    margin: 0;
+    color: $purple;
+    font-family: Bebas Neue, Roboto, Arial, sans-serif;
+    font-size: 34px;
+    letter-spacing: 2px;
   }
-  .header__blankspace{
-    flex-grow: 2;
-  }
-  .header__menu{
-    flex-grow: 1;
+  p { margin: 0; font-size: 15px; }
+  label {
     display: flex;
-    justify-content: center;
-    .header__icons{
-    width: 161px;
-    height: 90px;
-    &:hover{
-      animation: icons 0.8s infinite;
-    }
-    }
+    flex-direction: column;
+    gap: 6px;
+    font-weight: 700;
+    font-size: 14px;
   }
-}
-
-/* for Firefox */
-@-moz-keyframes my-animation {
-  from { -moz-transform: translateX(100%); }
-  to { -moz-transform: translateX(-100%); }
-}
-
-/* for Chrome */
-@-webkit-keyframes my-animation {
-  from { -webkit-transform: translateX(100%); }
-  to { -webkit-transform: translateX(-100%); }
+  input {
+    padding: 12px;
+    font-size: 16px;
+    border: 2px solid #ccc;
+    width: 100%;
+  }
+  .login-modal__submit {
+    @include button;
+    width: 100%;
+  }
+  .login-modal__cancel {
+    background: none;
+    border: none;
+    font-size: 16px;
+    text-decoration: underline;
+    padding: 6px;
+  }
 }
 
 @keyframes my-animation {
-  from {
-    -moz-transform: translateX(100%);
-    -webkit-transform: translateX(100%);
-    transform: translateX(100%);
-  }
-  to {
-    -moz-transform: translateX(-100%);
-    -webkit-transform: translateX(-100%);
-    transform: translateX(-100%);
-  }
-}
-
-@media (max-width: 920px){
-  .header{
-    .header__lower__nav-icons{
-      flex-direction: column;
-      .header__login{
-        margin-top: 10px;
-        margin-bottom: 10px;
-      }
-      .header__cart{
-        margin-top: 10px;
-        margin-bottom: 10px;
-      }
-    }
-  }
-}
-
-@media (max-width: 660px){
-  .header{
-    .header__upper-container{
-      .scroll-container{
-        .upper-container__discount-text{
-          font-size: 25px;
-        }
-      }
-    }
-    .header__lower__nav-icons{
-      .header__menu{
-        flex-wrap: wrap;
-      }
-      .header__login{
-        margin-top: 10px;
-        margin-bottom: 10px;
-      }
-      .header__cart{
-        margin-top: 10px;
-        margin-bottom: 10px;
-        width: 65px;
-        height: 55px;
-      }
-    }
-  }
+  from { transform: translateX(100vw); }
+  to { transform: translateX(-100%); }
 }
 
 @keyframes icons {
-  0%,
-  100% {
-    -webkit-transform: translateX(0%);
-            transform: translateX(0%);
-    -webkit-transform-origin: 50% 50%;
-            transform-origin: 50% 50%;
-  }
-  15% {
-    -webkit-transform: translateX(-30px) rotate(-6deg);
-            transform: translateX(-30px) rotate(-6deg);
-  }
-  30% {
-    -webkit-transform: translateX(15px) rotate(6deg);
-            transform: translateX(15px) rotate(6deg);
-  }
-  45% {
-    -webkit-transform: translateX(-15px) rotate(-3.6deg);
-            transform: translateX(-15px) rotate(-3.6deg);
-  }
-  60% {
-    -webkit-transform: translateX(9px) rotate(2.4deg);
-            transform: translateX(9px) rotate(2.4deg);
-  }
-  75% {
-    -webkit-transform: translateX(-6px) rotate(-1.2deg);
-            transform: translateX(-6px) rotate(-1.2deg);
+  0%, 100% { transform: translateX(0%); }
+  15% { transform: translateX(-14px) rotate(-6deg); }
+  30% { transform: translateX(10px) rotate(6deg); }
+  45% { transform: translateX(-8px) rotate(-3.6deg); }
+  60% { transform: translateX(6px) rotate(2.4deg); }
+  75% { transform: translateX(-4px) rotate(-1.2deg); }
+}
+
+/* Mobile: compact two-row header (was a 698px column = 83% of the screen).
+   Row 1: logo + login + cart. Row 2: the four category icons. */
+@media (max-width: 720px) {
+  .header {
+    .header__upper-container {
+      height: 34px;
+      .scroll-container .upper-container__discount-text {
+        line-height: 34px;
+        font-size: 21px;
+      }
+    }
+    .header__lower__nav-icons {
+      flex-wrap: wrap;
+      padding: 4px 12px 8px;
+      row-gap: 2px;
+      .header__logo-link { order: 1; }
+      .header__logo { width: 62px; }
+      .header__actions { order: 2; margin-left: auto; }
+      .header__menu {
+        order: 3;
+        width: 100%;
+        justify-content: space-around;
+        .header__icons { width: 58px; height: 38px; }
+        a { font-size: 12px; }
+      }
+      .header__cart { width: 46px; height: 42px; }
+      .login-button .login-image { width: 36px; height: 36px; }
+      .login-button { font-size: 13px; }
+    }
   }
 }
