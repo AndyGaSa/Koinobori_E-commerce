@@ -1,5 +1,5 @@
 import React from 'react';
-import { Route, Switch, Redirect } from 'react-router-dom';
+import { Route, Routes, Navigate } from 'react-router-dom';
 import Trending from './Trending';
 import Category from './Category';
 import Cart from './Cart';
@@ -8,13 +8,13 @@ import NotFound from './NotFound';
 
 export default function Main() {
   return (
-    <Switch>
-      <Route path="/" exact component={Trending} />
-      <Redirect path="/trending" to="/" />
-      <Route path="/category/:category" component={Category} />
-      <Route path="/cart" component={Cart} />
-      <Route path="/details/:category/:stockId" component={Details} />
-      <Route component={NotFound} />
-    </Switch>
+    <Routes>
+      <Route path="/" element={<Trending />} />
+      <Route path="/trending" element={<Navigate to="/" replace />} />
+      <Route path="/category/:category" element={<Category />} />
+      <Route path="/cart" element={<Cart />} />
+      <Route path="/details/:category/:stockId" element={<Details />} />
+      <Route path="*" element={<NotFound />} />
+    </Routes>
   );
 }
