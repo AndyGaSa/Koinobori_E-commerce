@@ -33,7 +33,7 @@ export default function Cart() {
           <ul className="items__container">
             {LocalStorage.map((item) => (
               <li key={item.name} data-testid="cart-li" className="item__container">
-                <Link to={`/details/${item.category}/${item.id}`}><img className="item__image" src={item.imageFront} alt={item.name} /></Link>
+                <Link to={`/details/${item.category}/${item.id}`}><img className="item__image" src={item.imageFront?.replace('_1500x', '_600x')} loading="lazy" decoding="async" alt={item.name} /></Link>
                 <div className="nameprice__container">
                   <span className="item__name">{item.name}</span>
                   <span className="item__price">{item.price}</span>

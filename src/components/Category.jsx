@@ -16,7 +16,7 @@ export default function Category() {
           && stockList.clothes[category].map((item) => (
             <figure key={item.name} className="product__container">
               <Link className="product__link" to={`/details/${category}/${item.id}`}>
-                <img className="product__image" src={`${item.imageFront}`} alt={`${category}`} />
+                <img className="product__image" src={`${item.imageFront}`.replace('_1500x', '_600x')} loading="lazy" decoding="async" alt={`${category}`} />
                 <section className="product__caption">
                   <figcaption>{`${item.name}`}</figcaption>
                   <figcaption>{`${item.price}`}</figcaption>
