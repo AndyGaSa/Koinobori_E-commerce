@@ -11,7 +11,11 @@ export default function EmptyCart() {
           <img className="sadFace" src="/img/sad-face.svg" alt="sadFace" />
           <figcaption className="caption">Your cart is empty! That’s not cool...</figcaption>
         </figure>
-        <Link to="/"><button className="backButton" type="button">Go back shopping</button></Link>
+        <Link to="/">
+          <button className="backButton" type="button">
+            Go back shopping
+          </button>
+        </Link>
       </section>
     </main>
   );

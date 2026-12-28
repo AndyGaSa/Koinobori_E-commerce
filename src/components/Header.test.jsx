@@ -4,9 +4,7 @@ import { screen, render } from '../utils/test.utils';
 
 describe('Given a Trending component', () => {
   test('Should render FREE WORLDWIDE', () => {
-    render(
-      <Header />
-    );
+    render(<Header />);
     expect(screen.getByText(/FREE/i)).toBeInTheDocument();
   });
 });

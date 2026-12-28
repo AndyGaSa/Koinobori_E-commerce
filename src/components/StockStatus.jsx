@@ -11,7 +11,9 @@ export default function StockStatus() {
     return (
       <div className="stock-status" role="alert">
         <p>We could not load the products. Please try again.</p>
-        <button type="button" onClick={() => dispatch(loadStocks())}>Retry</button>
+        <button type="button" onClick={() => dispatch(loadStocks())}>
+          Retry
+        </button>
       </div>
     );
   }

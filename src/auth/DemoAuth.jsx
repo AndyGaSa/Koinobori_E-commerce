@@ -1,6 +1,4 @@
-import React, {
-  createContext, useCallback, useContext, useMemo, useState
-} from 'react';
+import React, { createContext, useCallback, useContext, useMemo, useState } from 'react';
 
 // Local demo auth: the portfolio has no real Auth0 tenant/keys, so login is
 // a self-contained mock persisted in localStorage. No password, no network,

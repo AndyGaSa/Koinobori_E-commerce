@@ -14,7 +14,7 @@
   color: #fffb96;
   border: none;
   padding: 12px 28px;
-  font-family: "Bebas Neue", Arial, sans-serif;
+  font-family: 'Bebas Neue', Arial, sans-serif;
   font-size: 22px;
   letter-spacing: 1px;
 }
@@ -33,6 +33,10 @@
   border: 1px solid #ddd;
 }
 @keyframes koinobori-shimmer {
-  from { background-position: 120% 0; }
-  to { background-position: -80% 0; }
+  from {
+    background-position: 120% 0;
+  }
+  to {
+    background-position: -80% 0;
+  }
 }

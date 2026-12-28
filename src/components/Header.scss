@@ -21,7 +21,11 @@
         white-space: nowrap;
         line-height: 40px;
         color: $yellow;
-        font-family: Bebas Neue, Arial, Tahoma, sans-serif;
+        font-family:
+          Bebas Neue,
+          Arial,
+          Tahoma,
+          sans-serif;
         font-size: 26px;
         animation: my-animation 30s linear infinite;
       }
@@ -52,7 +56,11 @@
         flex-direction: column;
         align-items: center;
         color: $purple;
-        font-family: Bebas Neue, Roboto, Arial, sans-serif;
+        font-family:
+          Bebas Neue,
+          Roboto,
+          Arial,
+          sans-serif;
         font-size: 14px;
         letter-spacing: 1px;
       }
@@ -60,7 +68,9 @@
         width: 104px;
         height: 58px;
         object-fit: contain;
-        &:hover { animation: icons 0.8s infinite; }
+        &:hover {
+          animation: icons 0.8s infinite;
+        }
       }
     }
     .header__actions {
@@ -126,11 +136,18 @@
   h2 {
     margin: 0;
     color: $purple;
-    font-family: Bebas Neue, Roboto, Arial, sans-serif;
+    font-family:
+      Bebas Neue,
+      Roboto,
+      Arial,
+      sans-serif;
     font-size: 34px;
     letter-spacing: 2px;
   }
-  p { margin: 0; font-size: 15px; }
+  p {
+    margin: 0;
+    font-size: 15px;
+  }
   label {
     display: flex;
     flex-direction: column;
@@ -158,17 +175,34 @@
 }
 
 @keyframes my-animation {
-  from { transform: translateX(100vw); }
-  to { transform: translateX(-100%); }
+  from {
+    transform: translateX(100vw);
+  }
+  to {
+    transform: translateX(-100%);
+  }
 }
 
 @keyframes icons {
-  0%, 100% { transform: translateX(0%); }
-  15% { transform: translateX(-14px) rotate(-6deg); }
-  30% { transform: translateX(10px) rotate(6deg); }
-  45% { transform: translateX(-8px) rotate(-3.6deg); }
-  60% { transform: translateX(6px) rotate(2.4deg); }
-  75% { transform: translateX(-4px) rotate(-1.2deg); }
+  0%,
+  100% {
+    transform: translateX(0%);
+  }
+  15% {
+    transform: translateX(-14px) rotate(-6deg);
+  }
+  30% {
+    transform: translateX(10px) rotate(6deg);
+  }
+  45% {
+    transform: translateX(-8px) rotate(-3.6deg);
+  }
+  60% {
+    transform: translateX(6px) rotate(2.4deg);
+  }
+  75% {
+    transform: translateX(-4px) rotate(-1.2deg);
+  }
 }
 
 /* Mobile: compact two-row header (was a 698px column = 83% of the screen).
@@ -186,19 +220,39 @@
       flex-wrap: wrap;
       padding: 4px 12px 8px;
       row-gap: 2px;
-      .header__logo-link { order: 1; }
-      .header__logo { width: 62px; }
-      .header__actions { order: 2; margin-left: auto; }
+      .header__logo-link {
+        order: 1;
+      }
+      .header__logo {
+        width: 62px;
+      }
+      .header__actions {
+        order: 2;
+        margin-left: auto;
+      }
       .header__menu {
         order: 3;
         width: 100%;
         justify-content: space-around;
-        .header__icons { width: 58px; height: 38px; }
-        a { font-size: 12px; }
+        .header__icons {
+          width: 58px;
+          height: 38px;
+        }
+        a {
+          font-size: 12px;
+        }
       }
-      .header__cart { width: 46px; height: 42px; }
-      .login-button .login-image { width: 36px; height: 36px; }
-      .login-button { font-size: 13px; }
+      .header__cart {
+        width: 46px;
+        height: 42px;
+      }
+      .login-button .login-image {
+        width: 36px;
+        height: 36px;
+      }
+      .login-button {
+        font-size: 13px;
+      }
     }
   }
 }

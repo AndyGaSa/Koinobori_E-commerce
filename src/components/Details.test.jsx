@@ -2,11 +2,6 @@ import React from 'react';
 import Details from './Details';
 import { screen, render, fireEvent } from '../utils/test.utils';
 
-jest.mock('react-router-dom', () => ({
-  ...jest.requireActual('react-router-dom'),
-  useParams: () => ({ category: 'shorts', stockId: '1' })
-}));
-
 describe('Given a Details component', () => {
   const product = {
     id: 1,
@@ -20,7 +15,11 @@ describe('Given a Details component', () => {
 
   beforeEach(() => {
     localStorage.clear();
-    render(<Details />, { initialState });
+    render(<Details />, {
+      initialState,
+      route: '/details/shorts/1',
+      path: '/details/:category/:stockId'
+    });
   });
 
   test('ADD TO CART is in the document', () => {

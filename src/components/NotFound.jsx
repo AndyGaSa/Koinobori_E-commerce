@@ -10,7 +10,11 @@ export default function NotFound() {
         <figure className="emptyCart">
           <img className="sadFace" src="/img/sad-face.svg" alt="sadFace" />
         </figure>
-        <Link to="/"><button className="backButton" type="button">Back to home</button></Link>
+        <Link to="/">
+          <button className="backButton" type="button">
+            Back to home
+          </button>
+        </Link>
       </section>
     </main>
   );

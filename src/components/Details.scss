@@ -87,11 +87,21 @@ ul {
             transform: rotate(10deg);
             font-size: 88px;
             line-height: 1;
-            font-family: Bebas Neue, Roboto, Arial, Tahoma, sans-serif;
+            font-family:
+              Bebas Neue,
+              Roboto,
+              Arial,
+              Tahoma,
+              sans-serif;
           }
         }
         .info__description {
-          font-family: Roboto, Bebas Neue, Arial, Tahoma, sans-serif;
+          font-family:
+            Roboto,
+            Bebas Neue,
+            Arial,
+            Tahoma,
+            sans-serif;
           font-size: 18px;
           text-align: center;
           padding: 3px 0;
@@ -105,7 +115,11 @@ ul {
           font-family: Roboto, Arial, sans-serif;
           font-size: 17px;
           margin: 0;
-          a { color: $purple; font-weight: 700; text-decoration: underline; }
+          a {
+            color: $purple;
+            font-weight: 700;
+            text-decoration: underline;
+          }
         }
       }
     }
@@ -114,7 +128,9 @@ ul {
 
 @media (max-width: 1065px) {
   .main .main__container {
-    .main__title { font-size: 26px; }
+    .main__title {
+      font-size: 26px;
+    }
     .main__product {
       flex-direction: column;
       align-items: center;
@@ -122,10 +138,16 @@ ul {
         .info__price {
           width: 240px;
           height: 170px;
-          .price { font-size: 64px; }
+          .price {
+            font-size: 64px;
+          }
         }
-        .info__description { font-size: 16px; }
-        .info__addtocart { font-size: 26px; }
+        .info__description {
+          font-size: 16px;
+        }
+        .info__addtocart {
+          font-size: 26px;
+        }
       }
     }
   }

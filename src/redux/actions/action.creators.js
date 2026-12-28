@@ -8,7 +8,17 @@ export default function loadStocks() {
       // Serve icons/logo locally: the original i.ibb.co host takes 3-5s per image
       if (data.resources) {
         Object.keys(data.resources).forEach((k) => {
-          if (['shirtsIcon', 'hoodiesIcon', 'trousersIcon', 'accIcon', 'cartIconPurple', 'loginIcon', 'priceTag'].includes(k)) {
+          if (
+            [
+              'shirtsIcon',
+              'hoodiesIcon',
+              'trousersIcon',
+              'accIcon',
+              'cartIconPurple',
+              'loginIcon',
+              'priceTag'
+            ].includes(k)
+          ) {
             data.resources[k] = `/img/${k}.png`;
           }
         });

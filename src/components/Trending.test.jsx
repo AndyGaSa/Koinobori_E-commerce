@@ -4,9 +4,7 @@ import { screen, render } from '../utils/test.utils';
 
 describe('Given a Trending component', () => {
   test('Should render NEW ARRIVALS', () => {
-    render(
-      <Trending />
-    );
+    render(<Trending />);
     expect(screen.getByText(/NEW/i)).toBeInTheDocument();
   });
 });

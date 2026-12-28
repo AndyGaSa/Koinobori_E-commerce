@@ -14,3 +14,17 @@ We have attached great importance to #UXUI. Therefore we have placed our time an
 Is there any improvement that you would implement or any article you miss? Don't hesitate to let us know! 🤗
 
 #frontend #webdevelopment #coding #code #fullstackdeveloper
+
+## Tooling (Bun)
+
+Install stays npm (`package-lock.json`); tests/lint/format/check run on Bun:
+
+```bash
+bun run test       # bun test (happy-dom preload in test/setup.js)
+bun run lint       # oxlint
+bun run fmt        # oxfmt (fmt:check to verify only)
+bun run check      # lint + fmt:check
+```
+
+CRA's bundled ESLint webpack plugin is disabled in `start`/`build`
+(`DISABLE_ESLINT_PLUGIN=true`); oxlint replaces it.

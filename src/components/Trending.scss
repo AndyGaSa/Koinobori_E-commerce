@@ -29,7 +29,9 @@
       .product__container {
         margin: 0;
         width: min(338px, 88vw);
-        .product__link { display: block; }
+        .product__link {
+          display: block;
+        }
         .product__image {
           width: 100%;
           aspect-ratio: 1;
@@ -38,21 +40,54 @@
           border: 1px solid black;
           background-color: white;
           display: block;
-          &:hover { animation: product__image .9s both; }
+          &:hover {
+            animation: product__image 0.9s both;
+          }
         }
         .product__caption {
           display: flex;
           justify-content: space-between;
           gap: 12px;
-          font-family: Roboto, Bebas Neue, Arial, Tahoma, sans-serif;
+          font-family:
+            Roboto,
+            Bebas Neue,
+            Arial,
+            Tahoma,
+            sans-serif;
           font-size: 18px;
           color: black;
           margin-top: 10px;
-          .caption__price { color: $purple; font-weight: 700; white-space: nowrap; }
+          .caption__price {
+            color: $purple;
+            font-weight: 700;
+            white-space: nowrap;
+          }
         }
       }
     }
   }
 }
 
-@keyframes product__image{0%{transform:scale3d(1,1,1)}30%{transform:scale3d(1.25,.75,1)}40%{transform:scale3d(.75,1.25,1)}50%{transform:scale3d(1.15,.85,1)}65%{transform:scale3d(.95,1.05,1)}75%{transform:scale3d(1.05,.95,1)}100%{transform:scale3d(1,1,1)}}
+@keyframes product__image {
+  0% {
+    transform: scale3d(1, 1, 1);
+  }
+  30% {
+    transform: scale3d(1.25, 0.75, 1);
+  }
+  40% {
+    transform: scale3d(0.75, 1.25, 1);
+  }
+  50% {
+    transform: scale3d(1.15, 0.85, 1);
+  }
+  65% {
+    transform: scale3d(0.95, 1.05, 1);
+  }
+  75% {
+    transform: scale3d(1.05, 0.95, 1);
+  }
+  100% {
+    transform: scale3d(1, 1, 1);
+  }
+}

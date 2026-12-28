@@ -42,8 +42,8 @@ export default function Header() {
       <section className="header__upper-container">
         <div className="scroll-container">
           <div className="upper-container__discount-text">
-            FREE WORLDWIDE SHIPPING ON ORDERS OVER 90€&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-            FREE WORLDWIDE SHIPPING ON ORDERS OVER 90€
+            FREE WORLDWIDE SHIPPING ON ORDERS OVER 90€&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; FREE WORLDWIDE
+            SHIPPING ON ORDERS OVER 90€
           </div>
         </div>
       </section>
@@ -64,9 +64,7 @@ export default function Header() {
 
         <div className="header__actions">
           <div className="header__login">
-            {isAuthenticated
-              ? <LogoutImage />
-              : <LoginImage onClick={() => setLoginOpen(true)} />}
+            {isAuthenticated ? <LogoutImage /> : <LoginImage onClick={() => setLoginOpen(true)} />}
             <LoginProfile />
           </div>
           <Link to="/cart" className="header__cart-link" aria-label={`Cart, ${count} items`}>
@@ -81,8 +79,8 @@ export default function Header() {
           <form className="login-modal" onSubmit={submitLogin} aria-label="Demo login">
             <h2>DEMO LOGIN</h2>
             <p>
-              Portfolio demo account — no password and no real account is created.
-              Just press the button.
+              Portfolio demo account — no password and no real account is created. Just press the
+              button.
             </p>
             <label htmlFor="demo-name">
               Name
@@ -103,7 +101,9 @@ export default function Header() {
                 autoComplete="email"
               />
             </label>
-            <button className="login-modal__submit" type="submit">LOG IN (DEMO)</button>
+            <button className="login-modal__submit" type="submit">
+              LOG IN (DEMO)
+            </button>
             <button
               className="login-modal__cancel"
               type="button"

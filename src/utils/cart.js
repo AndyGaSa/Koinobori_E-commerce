@@ -21,9 +21,7 @@ export function writeCart(cart) {
 export function addToCart(stock, category) {
   if (!stock) return readCart();
   const cart = readCart();
-  const index = cart.findIndex(
-    (item) => item.id === stock.id && item.category === category
-  );
+  const index = cart.findIndex((item) => item.id === stock.id && item.category === category);
   if (index >= 0) {
     cart[index] = { ...cart[index], quantity: (cart[index].quantity || 1) + 1 };
   } else {
@@ -37,13 +35,14 @@ export function cartCount(cart = readCart()) {
 }
 
 export function parsePrice(price) {
-  const value = parseFloat(String(price || '').replace(',', '.').replace(/[^0-9.]/g, ''));
+  const value = parseFloat(
+    String(price || '')
+      .replace(',', '.')
+      .replace(/[^0-9.]/g, '')
+  );
   return Number.isFinite(value) ? value : 0;
 }
 
 export function cartTotal(cart) {
-  return cart.reduce(
-    (total, item) => total + parsePrice(item.price) * (item.quantity || 1),
-    0
-  );
+  return cart.reduce((total, item) => total + parsePrice(item.price) * (item.quantity || 1), 0);
 }

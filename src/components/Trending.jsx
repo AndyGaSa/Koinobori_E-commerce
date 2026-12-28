@@ -51,11 +51,7 @@ export default function Trending() {
             {section.items
               .filter(({ item }) => item)
               .map(({ item, category }) => (
-                <ProductCard
-                  key={`${category}-${item.id}`}
-                  item={item}
-                  category={category}
-                />
+                <ProductCard key={`${category}-${item.id}`} item={item} category={category} />
               ))}
           </div>
         </section>

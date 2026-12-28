@@ -1,6 +1,8 @@
 @import '../../variables';
 
-main { background-color: $lightgray; }
+main {
+  background-color: $lightgray;
+}
 
 .emptyCart {
   display: flex;
@@ -12,7 +14,12 @@ main { background-color: $lightgray; }
     height: auto;
   }
   .caption {
-    font-family: Bebas Neue, Roboto, Arial, Tahoma, sans-serif;
+    font-family:
+      Bebas Neue,
+      Roboto,
+      Arial,
+      Tahoma,
+      sans-serif;
     font-weight: 900;
     color: $pink;
     font-size: 30px;
@@ -39,5 +46,7 @@ h1 {
   text-align: center;
 }
 @media (max-width: 660px) {
-  h1 { font-size: 36px; }
+  h1 {
+    font-size: 36px;
+  }
 }

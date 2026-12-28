@@ -19,11 +19,13 @@ export default function Cart() {
   }
 
   function changeQuantity(item, delta) {
-    update(cart
-      .map((entry) => (entry === item
-        ? { ...entry, quantity: (entry.quantity || 1) + delta }
-        : entry))
-      .filter((entry) => entry.quantity > 0));
+    update(
+      cart
+        .map((entry) =>
+          entry === item ? { ...entry, quantity: (entry.quantity || 1) + delta } : entry
+        )
+        .filter((entry) => entry.quantity > 0)
+    );
   }
 
   function deleteArticle(item) {
@@ -45,10 +47,12 @@ export default function Cart() {
             {`Thanks${isAuthenticated ? `, ${user.name}` : ''}! This is a portfolio
             demo, so nothing was charged and nothing will be shipped.`}
           </p>
-          <p>
-            {`Order reference: ${order.reference} · Total: ${order.total.toFixed(2)}€`}
-          </p>
-          <Link to="/"><button className="backButton" type="button">Continue shopping</button></Link>
+          <p>{`Order reference: ${order.reference} · Total: ${order.total.toFixed(2)}€`}</p>
+          <Link to="/">
+            <button className="backButton" type="button">
+              Continue shopping
+            </button>
+          </Link>
         </section>
       </main>
     );
@@ -126,9 +130,7 @@ export default function Cart() {
       </ul>
 
       <section className="cart__summary" aria-label="Cart summary">
-        <p className="cart__total">
-          {`Total: ${total.toFixed(2)}€`}
-        </p>
+        <p className="cart__total">{`Total: ${total.toFixed(2)}€`}</p>
         <p className="cart__shipping">
           {total > 90
             ? 'Free worldwide shipping applied 🎏'

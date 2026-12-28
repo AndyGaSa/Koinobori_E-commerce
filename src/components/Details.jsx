@@ -12,13 +12,14 @@ export default function Details() {
   const [added, setAdded] = useState(false);
   const [selectedImage, setSelectedImage] = useState(null);
 
-  const stock = stockList.clothes?.[category]
-    ?.find((item) => item.id === +stockId);
+  const stock = stockList.clothes?.[category]?.find((item) => item.id === +stockId);
 
   if (!stockList.clothes) {
     return (
       <main className="main">
-        <section className="main__container"><StockStatus /></section>
+        <section className="main__container">
+          <StockStatus />
+        </section>
       </main>
     );
   }
@@ -79,25 +80,23 @@ export default function Details() {
           </figure>
 
           <div className="product__info">
-            <div className="info__price" style={{ backgroundImage: "url('/img/priceTag.png')" }}><span className="price">{stock.price}</span></div>
+            <div className="info__price" style={{ backgroundImage: "url('/img/priceTag.png')" }}>
+              <span className="price">{stock.price}</span>
+            </div>
             <ul>
               {description.map((line) => (
-                <li className="info__description" key={line}>{line}</li>
+                <li className="info__description" key={line}>
+                  {line}
+                </li>
               ))}
             </ul>
             <small>Tax included. Shipping calculated at checkout.</small>
-            <button
-              className="info__addtocart"
-              type="button"
-              onClick={handleAddToCart}
-            >
+            <button className="info__addtocart" type="button" onClick={handleAddToCart}>
               {added ? 'ADDED ✓ — ADD ANOTHER' : 'ADD TO CART'}
             </button>
             {added && (
               <p className="info__added" role="status">
-                Added to your cart.
-                {' '}
-                <Link to="/cart">View cart</Link>
+                Added to your cart. <Link to="/cart">View cart</Link>
               </p>
             )}
           </div>
